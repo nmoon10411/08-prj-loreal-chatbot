@@ -14,6 +14,7 @@
   margin: 0;
   padding: 0;
 }
+
 body {
   font-family: "Montserrat", Arial, Helvetica, sans-serif;
   color: #222;
@@ -23,6 +24,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
 .page-wrapper {
   width: 92%;
   max-width: 920px;
@@ -33,11 +35,13 @@ body {
   text-align: center;
   padding: 56px 0 24px;
 }
+
 .brand-logo {
   height: 40px;
   width: auto;
   filter: contrast(1.08);
 }
+
 .site-title {
   margin-top: 14px;
   font-size: 22px;
@@ -45,6 +49,7 @@ body {
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
+
 .site-subtitle {
   margin-top: 8px;
   color: var(--muted);
@@ -54,6 +59,7 @@ body {
 .chatbox {
   margin: 28px 0 36px;
 }
+
 .chat-window {
   min-height: 420px;
   max-height: 62vh;
@@ -70,6 +76,7 @@ body {
   gap: 8px;
   margin: 10px 0;
 }
+
 .message .avatar {
   width: 28px;
   height: 28px;
@@ -77,6 +84,7 @@ body {
   background: linear-gradient(135deg, var(--black), var(--gold));
   flex-shrink: 0;
 }
+
 .message .bubble {
   max-width: 76%;
   padding: 12px 14px;
@@ -86,14 +94,17 @@ body {
   white-space: pre-wrap;
   word-wrap: break-word;
 }
+
 .message.user {
   justify-content: flex-end;
 }
+
 .message.user .bubble {
   background: var(--bubble-user);
   color: #fff;
   border-color: #000;
 }
+
 .message.ai .bubble {
   background: var(--bubble-ai);
   color: #222;
@@ -117,6 +128,7 @@ body {
   margin-top: 14px;
   align-items: center;
 }
+
 .chat-form input {
   flex: 1;
   padding: 14px;
@@ -125,10 +137,12 @@ body {
   border-radius: 30px;
   outline: none;
 }
+
 .chat-form input:focus {
   box-shadow: 0 0 0 3px #e8dcc6;
   border-color: #e0d6c2;
 }
+
 .chat-form button {
   width: 52px;
   height: 52px;
@@ -142,12 +156,15 @@ body {
   cursor: pointer;
   transition: background 0.25s ease, transform 0.05s ease;
 }
+
 .chat-form button:hover {
   background: #2a2a2a;
 }
+
 .chat-form button:active {
   transform: scale(0.98);
 }
+
 .chat-form button .material-icons {
   font-size: 24px;
 }
@@ -159,14 +176,17 @@ body {
   font-size: 14px;
   color: var(--muted);
 }
+
 .site-footer nav {
   margin-top: 10px;
 }
+
 .site-footer a {
   color: var(--black);
   text-decoration: none;
   margin: 0 8px;
 }
+
 .site-footer a:hover {
   color: var(--gold);
 }
@@ -179,4 +199,19 @@ body {
   overflow: hidden;
   clip: rect(1px, 1px, 1px, 1px);
   white-space: nowrap;
+}
+
+/* ===== Advisor "Thinking..." Animation ===== */
+.thinking {
+  color: var(--muted);
+  font-style: italic;
+  margin: 8px 0;
+  text-align: left;
+  animation: blink 1.4s infinite ease-in-out;
+}
+
+@keyframes blink {
+  0% { opacity: 0.3; }
+  50% { opacity: 1; }
+  100% { opacity: 0.3; }
 }
