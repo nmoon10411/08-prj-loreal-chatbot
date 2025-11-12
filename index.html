@@ -2,56 +2,59 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Chat Assistant</title>
-    <link
-      href="https://fonts.googleapis.com/icon?family=Material+Icons"
-      rel="stylesheet"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>L’Oréal | Smart Routine & Product Advisor</title>
+
+    <!-- Fonts / Icons -->
     <link
       href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap"
       rel="stylesheet"
     />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+
     <link rel="stylesheet" href="style.css" />
   </head>
-
   <body>
     <div class="page-wrapper">
-      <!------- Header / Branding ------->
+      <!-- Header -->
       <header class="site-header">
-        <h1 class="site-title">Smart Product Advisor</h1>
+        <img src="img/loreal-logo.png" alt="L’Oréal logo" class="brand-logo" />
+        <h1 class="site-title">SMART ROUTINE & PRODUCT ADVISOR</h1>
+        <p class="site-subtitle">
+          Personalized guidance for L’Oréal skincare, haircare, makeup, and
+          fragrance.
+        </p>
       </header>
 
-      <!------- Chat Area ------->
+      <!-- Chat -->
       <main>
         <section class="chatbox">
-          <div id="chatWindow" class="chat-window">
-            <!-- messages will be appended here via JS -->
-          </div>
+          <div id="chatWindow" class="chat-window" aria-live="polite"></div>
 
-          <form id="chatForm" class="chat-form">
+          <div id="lastQuestion" class="last-question" hidden></div>
+
+          <!-- Changed form to prevent browser submission -->
+          <form id="chatForm" class="chat-form" onsubmit="return false;">
             <label for="userInput" class="visually-hidden">Message</label>
             <input
               id="userInput"
-              name="userInput"
               type="text"
-              placeholder="Ask me about products or routines…"
-              autocomplete="off"
-              required
+              placeholder="Ask me about L’Oréal products or routines…"
             />
-            <button type="submit" id="sendBtn">
+            <button type="button" id="sendBtn" title="Send">
               <span class="material-icons">send</span>
-              <span class="visually-hidden">Send</span>
             </button>
           </form>
         </section>
       </main>
 
-      <!------- Footer Links ------->
+      <!-- Footer -->
       <footer class="site-footer">
-        <p>&copy; 2025 Company Name. All rights reserved.</p>
+        <p>&copy; 2025 L’Oréal (student project). All rights reserved.</p>
         <nav>
-          <!-- These URLs are placeholders -->
           <a href="#">Privacy Policy</a>
           <a href="#">Terms of Use</a>
           <a href="#">Contact</a>
@@ -59,8 +62,10 @@
       </footer>
     </div>
 
-    <!-- secrets.js can be removed when using Cloudflare Workers for API requests -->
-    <script src="secrets.js"></script>
+    <!-- Cloudflare Worker URL -->
+    <script>
+      window.WORKER_URL = "https://loreal-bot.nmoon10411.workers.dev";
+    </script>
     <script src="script.js"></script>
   </body>
 </html>
