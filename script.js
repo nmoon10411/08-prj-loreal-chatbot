@@ -3,9 +3,10 @@ const userInput = document.getElementById("userInput");
 const sendBtn = document.getElementById("sendBtn");
 
 // Add a message to chat
-function addMessage(sender, text) {
+function addMessage(sender, text, className = "") {
   const msg = document.createElement("p");
   msg.innerHTML = `<strong>${sender}:</strong> ${text}`;
+  if (className) msg.classList.add(className);
   chatWindow.appendChild(msg);
   chatWindow.scrollTop = chatWindow.scrollHeight;
 }
@@ -19,6 +20,13 @@ async function sendMessage() {
   addMessage("You", message);
   userInput.value = "";
 
+  // Add “Advisor is thinking…” temporary message
+  const thinkingMsg = document.createElement("p");
+  thinkingMsg.innerHTML = `<em>Advisor is thinking...</em>`;
+  thinkingMsg.classList.add("thinking");
+  chatWindow.appendChild(thinkingMsg);
+  chatWindow.scrollTop = chatWindow.scrollHeight;
+
   try {
     const response = await fetch(window.WORKER_URL, {
       method: "POST",
@@ -30,9 +38,13 @@ async function sendMessage() {
 
     const data = await response.json();
     const reply = data.reply || "Sorry — I couldn’t process that.";
+
+    // Remove the “thinking” line and show real response
+    thinkingMsg.remove();
     addMessage("Advisor", reply);
   } catch (error) {
     console.error(error);
+    thinkingMsg.remove();
     addMessage("Advisor", "Network error — please try again.");
   }
 }
